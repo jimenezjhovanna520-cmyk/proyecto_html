@@ -188,9 +188,10 @@
             </a>
 
             <!-- Enlaces Desktop -->
-            <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+            <ul class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
                 <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
                 <li><a href="#bento" class="hover:text-white transition-colors">Estudio</a></li>
+                <li><a href="#prompts-ia" class="hover:text-white transition-colors font-semibold" style="color: var(--accent-primary);">Prompts IA</a></li>
                 <li><a href="#asistente-ia" class="hover:text-white transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>Asistente IA</a></li>
                 <li><a href="#proyectos" class="hover:text-white transition-colors">Proyectos</a></li>
                 <li><a href="#stack" class="hover:text-white transition-colors">Stack</a></li>
@@ -217,6 +218,7 @@
             <ul class="flex flex-col gap-4 text-center font-medium text-slate-200">
                 <li><a href="#inicio" class="mobile-link block py-1 hover:text-white">Inicio</a></li>
                 <li><a href="#bento" class="mobile-link block py-1 hover:text-white">Estudio</a></li>
+                <li><a href="#prompts-ia" class="mobile-link block py-1 hover:text-white font-semibold" style="color: var(--accent-primary);">Prompts IA</a></li>
                 <li><a href="#asistente-ia" class="mobile-link block py-1 hover:text-white text-cyan-300">Asistente IA</a></li>
                 <li><a href="#proyectos" class="mobile-link block py-1 hover:text-white">Proyectos</a></li>
                 <li><a href="#stack" class="mobile-link block py-1 hover:text-white">Stack</a></li>
@@ -254,8 +256,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
                 </a>
-                <a href="#proyectos" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card hover:bg-white/10 font-semibold text-sm sm:text-base text-white flex items-center justify-center gap-2 transition-all">
-                    Ver proyectos
+                <a href="#prompts-ia" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card hover:bg-white/10 font-semibold text-sm sm:text-base text-white flex items-center justify-center gap-2 transition-all border border-white/15">
+                    Ver Prompts Utilizados
                 </a>
             </div>
 
@@ -338,6 +340,205 @@
                         <div class="w-full bg-white/10 rounded-full h-2 overflow-hidden">
                             <div class="h-full rounded-full w-full" style="background: linear-gradient(90deg, var(--accent-primary), var(--accent-tertiary));"></div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN DESTACADA: Ingeniería de Prompts & Evolución con IA -->
+        <section id="prompts-ia" class="py-20 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono mb-3">
+                        <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
+                        <span class="gradient-text font-semibold">// Prompt Engineering Showcase</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Ingeniería de Prompts &amp; Evolución con IA</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    Instrucciones exactas y técnicas de prompting empleadas iterativamente para transformar una plantilla estática en esta aplicación web interactiva.
+                </p>
+            </div>
+
+            <!-- Grid de 4 Tarjetas de Prompts Estilo Terminal -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+                <!-- Prompt 1 -->
+                <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/10">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-white">FASE 01 · Arquitectura &amp; UI</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">Role Prompting + Design Tokens</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3">Rediseño Dark Mode, Glassmorphism &amp; Temas Dinámicos</h3>
+
+                        <!-- Bloque estilo terminal con sintaxis resaltada -->
+                        <div class="rounded-2xl bg-slate-950/90 border border-white/10 overflow-hidden mb-4">
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-white/[0.03] border-b border-white/10">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                    <span class="font-mono text-[11px] text-slate-400 ml-1.5">prompt_01_arquitectura.txt</span>
+                                </div>
+                                <button type="button" onclick="copyPromptText('promptText1', 'Prompt Fase 01')" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-colors cursor-pointer flex items-center gap-1">
+                                    <span>Copiar Prompt</span>
+                                </button>
+                            </div>
+                            <pre id="promptText1" class="p-4 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed"><span class="text-cyan-400 font-semibold">[ROL: Arquitecto Frontend UI/UX]</span> Rediseña la landing page <span class="text-amber-300">"Jhovan Studio"</span> en un único archivo HTML5 autocontenido con Tailwind CSS. Aplica estética <span class="text-fuchsia-400">Dark Mode con Glassmorphism</span> (backdrop-filter: blur), fondo ambiental con malla radial y variables CSS dinámicas para alternar en tiempo real entre <span class="text-emerald-400">"Ciberpunk Neón"</span> y <span class="text-emerald-400">"Tech Gold Elegante"</span>.</pre>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-start gap-2.5 text-xs text-slate-300">
+                        <span class="text-emerald-400 font-mono font-bold shrink-0">→ RESULTADO:</span>
+                        <span>Sistema de diseño unificado con variables CSS reactivas (<code class="text-cyan-300">--accent-primary</code>), tarjetas translúcidas y selector de paleta en vivo.</span>
+                    </div>
+                </article>
+
+                <!-- Prompt 2 -->
+                <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/10">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-white">FASE 02 · Bento Grid &amp; 3D Tilt</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg border border-fuchsia-400/30 bg-fuchsia-400/10 text-fuchsia-300">Few-Shot + Micro-Interactions</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3">Distribución Bento, Tarjetas 3D y Modales Técnicos</h3>
+
+                        <div class="rounded-2xl bg-slate-950/90 border border-white/10 overflow-hidden mb-4">
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-white/[0.03] border-b border-white/10">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                    <span class="font-mono text-[11px] text-slate-400 ml-1.5">prompt_02_bento_3d.txt</span>
+                                </div>
+                                <button type="button" onclick="copyPromptText('promptText2', 'Prompt Fase 02')" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-colors cursor-pointer flex items-center gap-1">
+                                    <span>Copiar Prompt</span>
+                                </button>
+                            </div>
+                            <pre id="promptText2" class="p-4 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed"><span class="text-cyan-400 font-semibold">[ESTRUCTURA: Bento Grid + DOM]</span> Organiza el estudio en una cuadrícula asimétrica tipo Bento Grid y construye 4 tarjetas de proyectos con efecto <span class="text-fuchsia-400">tilt 3D en perspectiva</span> calculado por coordenadas del puntero, efecto typewriter en el Hero y un <span class="text-emerald-400">modal dinámico</span> con ficha técnica y etiquetas.</pre>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-start gap-2.5 text-xs text-slate-300">
+                        <span class="text-emerald-400 font-mono font-bold shrink-0">→ RESULTADO:</span>
+                        <span>Jerarquía visual modular, rotación 3D fluida a 60 FPS en desktop y exploración detallada de cada proyecto sin recargar la página.</span>
+                    </div>
+                </article>
+
+                <!-- Prompt 3 -->
+                <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/10">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-white">FASE 03 · Asistente IA Híbrido</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg border border-amber-400/30 bg-amber-400/10 text-amber-300">Chain-of-Thought + API Integration</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3">Integración de Motor Heurístico + Gemini API</h3>
+
+                        <div class="rounded-2xl bg-slate-950/90 border border-white/10 overflow-hidden mb-4">
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-white/[0.03] border-b border-white/10">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                    <span class="font-mono text-[11px] text-slate-400 ml-1.5">prompt_03_asistente_ia.txt</span>
+                                </div>
+                                <button type="button" onclick="copyPromptText('promptText3', 'Prompt Fase 03')" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-colors cursor-pointer flex items-center gap-1">
+                                    <span>Copiar Prompt</span>
+                                </button>
+                            </div>
+                            <pre id="promptText3" class="p-4 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed"><span class="text-cyan-400 font-semibold">[LÓGICA: Doble Modo IA]</span> Implementa un <span class="text-amber-300">"Asistente IA de Proyectos"</span> con consola terminal y escritura progresiva: 1) <span class="text-emerald-400">Modo Demo Inteligente</span> offline que analice palabras clave y genere arquitectura, stack y tiempos; 2) <span class="text-fuchsia-400">Modo API Real</span> con fetch directo a <span class="text-cyan-300">gemini-2.5-flash</span> usando API Key opcional.</pre>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-start gap-2.5 text-xs text-slate-300">
+                        <span class="text-emerald-400 font-mono font-bold shrink-0">→ RESULTADO:</span>
+                        <span>Demostración funcional inmediata sin configuración previa y capacidad real de conectar con modelos generativos en vivo.</span>
+                    </div>
+                </article>
+
+                <!-- Prompt 4 -->
+                <article class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/10">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-white">FASE 04 · UX, Validación &amp; A11y</span>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">Iterative Refinement + QA Audit</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3">Adaptabilidad Móvil, Validación y Feedback Visual</h3>
+
+                        <div class="rounded-2xl bg-slate-950/90 border border-white/10 overflow-hidden mb-4">
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-white/[0.03] border-b border-white/10">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                    <span class="font-mono text-[11px] text-slate-400 ml-1.5">prompt_04_ux_qa.txt</span>
+                                </div>
+                                <button type="button" onclick="copyPromptText('promptText4', 'Prompt Fase 04')" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-colors cursor-pointer flex items-center gap-1">
+                                    <span>Copiar Prompt</span>
+                                </button>
+                            </div>
+                            <pre id="promptText4" class="p-4 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed"><span class="text-cyan-400 font-semibold">[AUDITORÍA: Responsive &amp; UX]</span> Optimiza el layout para móviles con menú colapsable, IntersectionObserver para revelado suave al hacer scroll, <span class="text-amber-300">validación en tiempo real</span> en el formulario de contacto sin usar alert() nativos y <span class="text-emerald-400">notificaciones toast</span> al copiar prompts o enviar mensajes.</pre>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-start gap-2.5 text-xs text-slate-300">
+                        <span class="text-emerald-400 font-mono font-bold shrink-0">→ RESULTADO:</span>
+                        <span>Cero desbordamiento horizontal en smartphones, retroalimentación instantánea no intrusiva y código limpio listo para GitHub Pages.</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Comparativa Visual: Antes vs. Después con IA -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15">
+                <div class="flex items-center gap-2.5 mb-6">
+                    <svg class="w-5 h-5" style="color: var(--accent-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                    </svg>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white">Evolución Técnica: Antes vs. Después con IA</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Columna Antes -->
+                    <div class="rounded-2xl bg-slate-950/75 border border-rose-500/25 p-5 sm:p-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 font-mono text-xs font-semibold mb-4">
+                            ✕ ANTES · HTML Básico Estático
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-400">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rose-400 font-mono mt-0.5">•</span>
+                                <span><strong class="text-slate-200">Interfaz rígida:</strong> Estructura lineal plana, sin jerarquía visual ni soporte adaptativo refinado para móviles.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rose-400 font-mono mt-0.5">•</span>
+                                <span><strong class="text-slate-200">Cero dinamismo:</strong> Paleta fija de un solo color, sin animaciones de entrada ni respuesta al cursor.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rose-400 font-mono mt-0.5">•</span>
+                                <span><strong class="text-slate-200">Contenido pasivo:</strong> El visitante solo podía leer texto estático sin herramientas interactivas ni validación moderna.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna Después -->
+                    <div class="rounded-2xl bg-slate-950/75 border border-emerald-400/30 p-5 sm:p-6 relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full opacity-15 blur-2xl pointer-events-none" style="background: var(--accent-primary);"></div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-semibold mb-4">
+                            ✓ DESPUÉS · Iteración Potenciada con IA
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-mono mt-0.5">✓</span>
+                                <span><strong class="text-white">UI/UX de vanguardia:</strong> Dark Mode con Glassmorphism, Bento Grid, 2 temas intercambiables en vivo y 100% responsive.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-mono mt-0.5">✓</span>
+                                <span><strong class="text-white">Interactividad avanzada:</strong> Tarjetas de proyectos con tilt 3D, modales técnicos, scroll reveal y formulario validado con toasts.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-mono mt-0.5">✓</span>
+                                <span><strong class="text-white">IA integrada y documentada:</strong> Asistente técnico funcional (Demo + Gemini API) y vitrina transparente de Ingeniería de Prompts.</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -463,7 +664,7 @@
                 <p class="text-slate-400 text-sm max-w-md">Mueve el cursor sobre cada tarjeta para ver el efecto 3D o haz clic en "Ver detalles" para abrir su ficha.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
                 <!-- Proyecto 1 -->
                 <article class="tilt-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
                     <div>
@@ -566,6 +767,41 @@
                         </button>
                         <a href="https://github.com/jhovanna2526" target="_blank" rel="noopener noreferrer" aria-label="Perfil en GitHub" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Proyecto 4 -->
+                <article class="tilt-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 relative overflow-hidden bg-slate-900 flex items-center justify-center p-6 border-b border-white/5">
+                            <div class="absolute inset-0 opacity-30 group-hover:scale-110 transition-transform duration-500" style="background: radial-gradient(circle at center, var(--accent-primary), transparent 70%);"></div>
+                            <div class="tilt-content glass-card px-4 py-3 rounded-2xl border border-white/20 flex items-center gap-3">
+                                <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+                                <div class="text-left">
+                                    <div class="font-mono text-xs text-cyan-300">Gemini 2.5 + Demo</div>
+                                    <div class="font-bold text-white text-sm">Módulo Arquitecto IA</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 tilt-content">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">Gemini API</span>
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">Prompting</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Asistente IA &amp; Prompt Lab</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Generador de propuestas técnicas con motor híbrido offline/online y documentación interactiva de ingeniería de prompts.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between tilt-content">
+                        <button type="button" onclick="openProjectModal('Asistente IA & Prompt Lab', 'Integración de inteligencia artificial generativa dentro de la web con modo demo heurístico, conexión opcional a Gemini 2.5 Flash y vitrina de prompts copiables.', ['Modo Demo + API Real', 'Efecto Typewriter', 'Ingeniería de Prompts', 'Fetch Asíncrono'])" class="text-sm font-semibold gradient-text flex items-center gap-1.5 cursor-pointer hover:opacity-80">
+                            Ver detalles
+                            <svg class="w-4 h-4" style="color: var(--accent-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                        <a href="#asistente-ia" aria-label="Probar Asistente IA" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                         </a>
                     </div>
                 </article>
@@ -889,6 +1125,18 @@
             document.execCommand('copy');
             document.body.removeChild(tempInput);
             showToast('Correo copiado', 'contacto@jhovanstudio.dev copiado al portapapeles.');
+        }
+
+        function copyPromptText(elementId, label) {
+            const promptEl = document.getElementById(elementId);
+            if (!promptEl) return;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = promptEl.textContent.trim();
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            showToast(`${label} copiado`, 'El prompt se copió al portapapeles listo para usar.');
         }
 
         // Validación y envío del formulario de contacto
