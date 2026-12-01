@@ -191,6 +191,7 @@
             <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
                 <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
                 <li><a href="#bento" class="hover:text-white transition-colors">Estudio</a></li>
+                <li><a href="#asistente-ia" class="hover:text-white transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>Asistente IA</a></li>
                 <li><a href="#proyectos" class="hover:text-white transition-colors">Proyectos</a></li>
                 <li><a href="#stack" class="hover:text-white transition-colors">Stack</a></li>
                 <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
@@ -216,6 +217,7 @@
             <ul class="flex flex-col gap-4 text-center font-medium text-slate-200">
                 <li><a href="#inicio" class="mobile-link block py-1 hover:text-white">Inicio</a></li>
                 <li><a href="#bento" class="mobile-link block py-1 hover:text-white">Estudio</a></li>
+                <li><a href="#asistente-ia" class="mobile-link block py-1 hover:text-white text-cyan-300">Asistente IA</a></li>
                 <li><a href="#proyectos" class="mobile-link block py-1 hover:text-white">Proyectos</a></li>
                 <li><a href="#stack" class="mobile-link block py-1 hover:text-white">Stack</a></li>
                 <li><a href="#contacto" class="mobile-link block py-1 hover:text-white">Contacto</a></li>
@@ -246,14 +248,14 @@
             </p>
 
             <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto reveal active">
-                <a href="#proyectos" class="gradient-btn w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2">
-                    Ver proyectos
+                <a href="#asistente-ia" class="gradient-btn w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+                    Probar Asistente IA
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
                 </a>
-                <a href="#contacto" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card hover:bg-white/10 font-semibold text-sm sm:text-base text-white flex items-center justify-center gap-2 transition-all">
-                    Enviar mensaje
+                <a href="#proyectos" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card hover:bg-white/10 font-semibold text-sm sm:text-base text-white flex items-center justify-center gap-2 transition-all">
+                    Ver proyectos
                 </a>
             </div>
 
@@ -335,6 +337,116 @@
                         </div>
                         <div class="w-full bg-white/10 rounded-full h-2 overflow-hidden">
                             <div class="h-full rounded-full w-full" style="background: linear-gradient(90deg, var(--accent-primary), var(--accent-tertiary));"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Destacada: Asistente IA de Proyectos -->
+        <section id="asistente-ia" class="py-20 reveal">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/15 relative overflow-hidden">
+                <!-- Destello ambiental decorativo -->
+                <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: var(--accent-secondary);"></div>
+
+                <!-- Encabezado y Selector de Modo (Demo vs API Real) -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono mb-2">
+                            <span id="aiModeDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span id="aiModeBadge" class="text-slate-200">Modo Demo Inteligente (Activo)</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white">Asistente IA de Proyectos</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1">Describe una idea o selecciona una plantilla rápida para generar una arquitectura web, stack recomendado y tiempo estimado.</p>
+                    </div>
+
+                    <!-- Botón discreto para API Key de Gemini -->
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" id="toggleApiPanelBtn" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-white flex items-center gap-2 transition-all cursor-pointer">
+                            <svg class="w-4 h-4" style="color: var(--accent-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                            </svg>
+                            <span id="apiBtnText">Conectar Gemini API (Opcional)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Desplegable para API Key Real (Opcional) -->
+                <div id="apiKeyPanel" class="hidden mt-5 p-4 rounded-2xl bg-slate-950/80 border border-white/10">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="flex-1">
+                            <label for="geminiApiKeyInput" class="block text-[11px] font-mono text-slate-400 mb-1">API Key de Google AI Studio (se guarda solo en esta sesión del navegador):</label>
+                            <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-cyan-400">
+                        </div>
+                        <div class="flex items-center gap-2 sm:pt-4">
+                            <button type="button" id="saveApiKeyBtn" class="gradient-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Activar Modo Real</button>
+                            <button type="button" id="clearApiKeyBtn" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-mono text-slate-300 cursor-pointer">Usar Demo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cuerpo del Asistente: Entrada + Respuesta Generada -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                    <!-- Columna Izquierda: Prompts Rápidos y Textarea -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="block text-xs font-mono text-slate-400 mb-2">Plantillas rápidas con un clic:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="ai-preset-btn text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 transition-colors cursor-pointer" data-prompt="Tienda online moderna de ropa urbana con carrito de compras y pasarela de pagos">
+                                    🛍️ E-commerce Urbano
+                                </button>
+                                <button type="button" class="ai-preset-btn text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 transition-colors cursor-pointer" data-prompt="Plataforma educativa universitaria con aulas virtuales, entregas y seguimiento de notas">
+                                    🎓 Plataforma Educativa
+                                </button>
+                                <button type="button" class="ai-preset-btn text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 transition-colors cursor-pointer" data-prompt="App web de reservas para clínica odontológica con recordatorios automáticos">
+                                    📅 Sistema de Reservas
+                                </button>
+                                <button type="button" class="ai-preset-btn text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 transition-colors cursor-pointer" data-prompt="Dashboard analítico en tiempo real para métricas de ventas e inventario">
+                                    📊 Dashboard Analítico
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="aiPromptInput" class="block text-xs font-mono text-slate-300 mb-1.5">Tu idea de proyecto web:</label>
+                            <textarea id="aiPromptInput" rows="4" placeholder="Ej: Quiero una web para un estudio de arquitectura con galería 3D y cotizador en línea..." class="w-full px-4 py-3 rounded-2xl bg-slate-950/75 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="button" id="generateAiBtn" class="gradient-btn w-full py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            <span id="generateAiBtnText">Generar Propuesta Técnica con IA</span>
+                        </button>
+                    </div>
+
+                    <!-- Columna Derecha: Consola de Salida IA -->
+                    <div class="lg:col-span-7">
+                        <div class="h-full min-h-[290px] rounded-2xl bg-slate-950/85 border border-white/10 p-5 flex flex-col justify-between">
+                            <div>
+                                <!-- Barra superior estilo terminal -->
+                                <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                        <span class="font-mono text-xs text-slate-400 ml-2">jhovan-ai-architect.log</span>
+                                    </div>
+                                    <button type="button" id="copyAiResultBtn" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 transition-colors cursor-pointer">
+                                        Copiar salida
+                                    </button>
+                                </div>
+
+                                <!-- Contenedor de respuesta progresiva -->
+                                <div id="aiOutputContainer" class="font-mono text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+                                    <span class="text-slate-400">// Listo para analizar tu proyecto. Selecciona una plantilla o escribe tu idea y presiona "Generar Propuesta Técnica con IA".</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                                <span id="aiEngineStatus">Motor: Simulador Heurístico Jhovan AI</span>
+                                <span id="aiLatency">Tiempo: 0.0s</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -835,6 +947,213 @@
                     showToast('Mensaje enviado', 'Tu mensaje se registró correctamente en la vista previa.');
                 }, 700);
             }
+        });
+
+        // ==========================================
+        // ASISTENTE IA DE PROYECTOS (DEMO + GEMINI)
+        // ==========================================
+        let geminiApiKey = '';
+        let typingInterval = null;
+
+        const toggleApiPanelBtn = document.getElementById('toggleApiPanelBtn');
+        const apiKeyPanel = document.getElementById('apiKeyPanel');
+        const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+        const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+        const clearApiKeyBtn = document.getElementById('clearApiKeyBtn');
+        const aiModeDot = document.getElementById('aiModeDot');
+        const aiModeBadge = document.getElementById('aiModeBadge');
+        const apiBtnText = document.getElementById('apiBtnText');
+        const aiEngineStatus = document.getElementById('aiEngineStatus');
+        const aiPromptInput = document.getElementById('aiPromptInput');
+        const generateAiBtn = document.getElementById('generateAiBtn');
+        const generateAiBtnText = document.getElementById('generateAiBtnText');
+        const aiOutputContainer = document.getElementById('aiOutputContainer');
+        const aiLatency = document.getElementById('aiLatency');
+        const copyAiResultBtn = document.getElementById('copyAiResultBtn');
+
+        // Mostrar/ocultar panel de API Key
+        toggleApiPanelBtn.addEventListener('click', () => {
+            apiKeyPanel.classList.toggle('hidden');
+        });
+
+        // Guardar API Key y activar Modo Real
+        saveApiKeyBtn.addEventListener('click', () => {
+            const key = geminiApiKeyInput.value.trim();
+            if (key.length < 15) {
+                showToast('Clave inválida', 'Ingresa una API Key válida de Google Gemini.');
+                return;
+            }
+            geminiApiKey = key;
+            aiModeDot.className = 'w-2 h-2 rounded-full bg-cyan-400 animate-ping';
+            aiModeBadge.textContent = 'Modo API Real · Gemini 2.5 Flash';
+            apiBtnText.textContent = 'API Gemini Conectada ✓';
+            aiEngineStatus.textContent = 'Motor: Google Gemini 2.5 Flash (En vivo)';
+            apiKeyPanel.classList.add('hidden');
+            showToast('Modo Real Activado', 'Conectado a Gemini 2.5 Flash para consultas en vivo.');
+        });
+
+        // Volver a Modo Demo Inteligente
+        clearApiKeyBtn.addEventListener('click', () => {
+            geminiApiKey = '';
+            geminiApiKeyInput.value = '';
+            aiModeDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+            aiModeBadge.textContent = 'Modo Demo Inteligente (Activo)';
+            apiBtnText.textContent = 'Conectar Gemini API (Opcional)';
+            aiEngineStatus.textContent = 'Motor: Simulador Heurístico Jhovan AI';
+            apiKeyPanel.classList.add('hidden');
+            showToast('Modo Demo', 'Se restauró el Modo Demo Inteligente.');
+        });
+
+        // Botones de plantillas rápidas
+        document.querySelectorAll('.ai-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                aiPromptInput.value = btn.getAttribute('data-prompt');
+                runAiAssistant();
+            });
+        });
+
+        // Botón principal de generación
+        generateAiBtn.addEventListener('click', runAiAssistant);
+
+        // Efecto de escritura progresiva en consola
+        function typeOutputText(fullText) {
+            if (typingInterval) clearInterval(typingInterval);
+            aiOutputContainer.textContent = '';
+            let index = 0;
+            const step = 3;
+            typingInterval = setInterval(() => {
+                aiOutputContainer.textContent += fullText.slice(index, index + step);
+                index += step;
+                if (index >= fullText.length) {
+                    clearInterval(typingInterval);
+                    typingInterval = null;
+                }
+            }, 12);
+        }
+
+        // Generador heurístico inteligente para el Modo Demo
+        function buildSmartDemoProposal(prompt) {
+            const p = prompt.toLowerCase();
+            let category = 'Aplicación Web Moderna & Landing Interactiva';
+            let architecture = 'Arquitectura JAMstack / SPA ligera con diseño Glassmorphism, componentes modulares y despliegue continuo.';
+            let stack = 'HTML5 Semántico, Tailwind CSS, JavaScript ES6+, LocalStorage / REST API, GitHub Pages';
+            let timeline = '2 a 3 semanas (Diseño UI, Maquetación, Interactividad y QA)';
+            let aiFeature = 'Asistente conversacional integrado para guiar al usuario y personalizar recomendaciones en tiempo real.';
+
+            if (p.includes('tienda') || p.includes('ecommerce') || p.includes('e-commerce') || p.includes('ropa') || p.includes('carrito') || p.includes('ventas')) {
+                category = 'Plataforma E-Commerce de Alto Rendimiento';
+                architecture = 'Frontend desacoplado con catálogo reactivo, estado persistente de carrito, checkout optimizado y webhooks de pago.';
+                stack = 'React / Next.js, Tailwind CSS, Stripe / PayPal API, Firebase / Supabase';
+                timeline = '4 a 6 semanas (Catálogo, Carrito, Pasarela de Pagos y Panel Admin)';
+                aiFeature = 'Recomendador inteligente de productos basado en historial de navegación y búsqueda semántica.';
+            } else if (p.includes('educa') || p.includes('universi') || p.includes('aula') || p.includes('curso') || p.includes('nota')) {
+                category = 'Plataforma Educativa & Gestión Académica (LMS)';
+                architecture = 'Arquitectura basada en roles (Estudiante / Docente), módulos de entregas, calificaciones y recursos multimedia.';
+                stack = 'HTML5 / React, Tailwind CSS, Node.js / Express, PostgreSQL, Auth JWT';
+                timeline = '5 a 7 semanas (Roles, Módulos de Clase, Evaluaciones y Reportes)';
+                aiFeature = 'Tutor IA de estudio capaz de resumir lecciones y generar cuestionarios de autoevaluación.';
+            } else if (p.includes('reserva') || p.includes('cita') || p.includes('clínica') || p.includes('clinica') || p.includes('turno')) {
+                category = 'Sistema Inteligente de Reservas y Agenda';
+                architecture = 'Motor de disponibilidad por franjas horarias, validación anti-solapamiento y notificaciones automatizadas.';
+                stack = 'JavaScript / Vue, Tailwind CSS, Supabase / Firebase, API de Calendario';
+                timeline = '3 a 4 semanas (Calendario Interactivo, Confirmaciones y Panel de Gestión)';
+                aiFeature = 'Triaje previo con IA para clasificar el motivo de consulta y sugerir el especialista adecuado.';
+            } else if (p.includes('dashboard') || p.includes('analític') || p.includes('analitic') || p.includes('métrica') || p.includes('inventario')) {
+                category = 'Dashboard Analítico & Business Intelligence';
+                architecture = 'Pipeline de datos en tiempo real con visualización de KPIs, filtros dinámicos y exportación de reportes.';
+                stack = 'JavaScript ES6+, Tailwind CSS, D3.js / Chart.js, REST / WebSockets API';
+                timeline = '3 a 5 semanas (Ingesta de Datos, Gráficos Interactivos y Alertas)';
+                aiFeature = 'Detección automática de anomalías en ventas e inventario con resúmenes ejecutivos en lenguaje natural.';
+            }
+
+            return [
+                `✅ ANÁLISIS COMPLETADO — JHOVAN STUDIO AI`,
+                `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+                `📌 TIPO DE PROYECTO: ${category}`,
+                `📝 IDEA ANALIZADA: "${prompt}"`,
+                ``,
+                `🏗️ ARQUITECTURA RECOMENDADA:`,
+                `   ${architecture}`,
+                ``,
+                `🛠️ STACK TECNOLÓGICO SUGERIDO:`,
+                `   ${stack}`,
+                ``,
+                `⏱️ TIEMPO ESTIMADO DE DESARROLLO:`,
+                `   ${timeline}`,
+                ``,
+                `🤖 VALOR AGREGADO CON IA:`,
+                `   ${aiFeature}`
+            ].join('\n');
+        }
+
+        // Ejecutar consulta (Modo Real con Gemini 2.5 Flash o Modo Demo)
+        async function runAiAssistant() {
+            const prompt = aiPromptInput.value.trim();
+            if (prompt.length < 5) {
+                showToast('Falta descripción', 'Escribe al menos unas palabras sobre tu idea de proyecto.');
+                aiPromptInput.focus();
+                return;
+            }
+
+            const startTime = performance.now();
+            generateAiBtn.disabled = true;
+            generateAiBtnText.textContent = 'Analizando arquitectura con IA...';
+            aiOutputContainer.textContent = '⏳ Procesando requerimientos, evaluando stack óptimo y estructurando propuesta...';
+
+            if (geminiApiKey) {
+                try {
+                    const systemInstruction = 'Eres el arquitecto de software principal de Jhovan Studio. Responde en español de forma clara, estructurada y concisa (máximo 180 palabras) usando viñetas con emojis para: 1) Arquitectura recomendada, 2) Stack tecnológico, 3) Tiempo estimado y 4) Cómo integrar IA en ese proyecto.';
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{
+                                parts: [{ text: `${systemInstruction}\n\nIdea del usuario: ${prompt}` }]
+                            }]
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No se recibió respuesta del modelo.';
+                    const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+                    aiLatency.textContent = `Tiempo: ${elapsed}s (Gemini Live)`;
+                    typeOutputText(`✨ RESPUESTA EN VIVO — GEMINI 2.5 FLASH\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n${aiText}`);
+                } catch (err) {
+                    const fallback = buildSmartDemoProposal(prompt);
+                    const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+                    aiLatency.textContent = `Tiempo: ${elapsed}s (Respaldo Demo)`;
+                    typeOutputText(`⚠️ No se pudo conectar con la API Key (${err.message}). Mostrando análisis del Modo Demo:\n\n${fallback}`);
+                } finally {
+                    generateAiBtn.disabled = false;
+                    generateAiBtnText.textContent = 'Generar Propuesta Técnica con IA';
+                }
+            } else {
+                setTimeout(() => {
+                    const result = buildSmartDemoProposal(prompt);
+                    const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+                    aiLatency.textContent = `Tiempo: ${elapsed}s`;
+                    typeOutputText(result);
+                    generateAiBtn.disabled = false;
+                    generateAiBtnText.textContent = 'Generar Propuesta Técnica con IA';
+                }, 550);
+            }
+        }
+
+        // Copiar resultado del Asistente IA
+        copyAiResultBtn.addEventListener('click', () => {
+            const text = aiOutputContainer.textContent.trim();
+            if (!text) return;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Propuesta copiada', 'El análisis de IA se copió al portapapeles.');
         });
     </script>
 </body>
