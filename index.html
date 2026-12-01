@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhovan Studio | Desarrollo Web Creativo & UI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        darkBg: '#07090e',
+                        cardBg: 'rgba(17, 22, 34, 0.65)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Variables dinámicas para alternar entre Ciberpunk Neón y Tech Gold Elegante */
+        :root {
+            --accent-primary: #00f2fe;
+            --accent-secondary: #4facfe;
+            --accent-tertiary: #f093fb;
+            --glow-color: rgba(0, 242, 254, 0.35);
+            --bg-mesh-1: rgba(79, 172, 254, 0.16);
+            --bg-mesh-2: rgba(240, 147, 251, 0.16);
+            --border-highlight: rgba(0, 242, 254, 0.45);
+        }
+
+        [data-theme="gold"] {
+            --accent-primary: #f59e0b;
+            --accent-secondary: #fbbf24;
+            --accent-tertiary: #10b981;
+            --glow-color: rgba(245, 158, 11, 0.32);
+            --bg-mesh-1: rgba(245, 158, 11, 0.15);
+            --bg-mesh-2: rgba(16, 185, 129, 0.12);
+            --border-highlight: rgba(245, 158, 11, 0.45);
+        }
+
+        body {
+            background-color: #07090e;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Fondo ambiental dinámico con malla de color */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 15% 20%, var(--bg-mesh-1), transparent 42%),
+                radial-gradient(circle at 85% 75%, var(--bg-mesh-2), transparent 42%),
+                #07090e;
+            transition: background 0.6s ease;
+        }
+
+        /* Cuadrícula sutil técnica */
+        .grid-pattern {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Superficie Glassmorphism */
+        .glass-card {
+            background: rgba(17, 22, 34, 0.62);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--border-highlight);
+            box-shadow: 0 12px 40px -12px var(--glow-color);
+        }
+
+        /* Texto degradado dinámico */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientFlow 6s ease infinite;
+        }
+
+        /* Botón principal con brillo adaptativo */
+        .gradient-btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #07090e;
+            box-shadow: 0 0 22px var(--glow-color);
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 32px var(--glow-color);
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Cursor parpadeante typewriter */
+        .typing-cursor::after {
+            content: '|';
+            color: var(--accent-primary);
+            animation: blink 0.85s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Revelado suave al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efecto 3D Tilt en tarjetas */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tilt-content {
+            transform: translateZ(20px);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-secondary);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- Fondo ambiental -->
+    <div class="ambient-bg grid-pattern"></div>
+
+    <!-- Barra de Navegación Flotante -->
+    <header class="fixed top-4 left-0 right-0 z-50 px-4">
+        <nav class="max-w-5xl mx-auto glass-card rounded-full px-5 py-3 flex items-center justify-between shadow-2xl">
+            <!-- Marca Jhovan Studio -->
+            <a href="#inicio" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center font-mono font-bold text-sm text-slate-950 transition-transform group-hover:rotate-12" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));">
+                    JS
+                </div>
+                <span class="font-bold tracking-tight text-base sm:text-lg">Jhovan <span class="gradient-text">Studio</span></span>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+                <li><a href="#bento" class="hover:text-white transition-colors">Estudio</a></li>
+                <li><a href="#proyectos" class="hover:text-white transition-colors">Proyectos</a></li>
+                <li><a href="#stack" class="hover:text-white transition-colors">Stack</a></li>
+                <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+            </ul>
+
+            <!-- Selector de Tema y Botón Móvil -->
+            <div class="flex items-center gap-3">
+                <button id="themeToggle" type="button" aria-label="Alternar tema visual" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono transition-all cursor-pointer">
+                    <span class="w-2.5 h-2.5 rounded-full animate-pulse" style="background-color: var(--accent-primary);"></span>
+                    <span id="themeLabel">Ciberpunk Neón</span>
+                </button>
+
+                <button id="mobileMenuBtn" type="button" aria-label="Abrir menú de navegación" class="md:hidden p-2 rounded-full hover:bg-white/10 text-slate-200 cursor-pointer">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobileMenu" class="hidden md:hidden max-w-5xl mx-auto mt-2 glass-card rounded-3xl p-5 border border-white/10">
+            <ul class="flex flex-col gap-4 text-center font-medium text-slate-200">
+                <li><a href="#inicio" class="mobile-link block py-1 hover:text-white">Inicio</a></li>
+                <li><a href="#bento" class="mobile-link block py-1 hover:text-white">Estudio</a></li>
+                <li><a href="#proyectos" class="mobile-link block py-1 hover:text-white">Proyectos</a></li>
+                <li><a href="#stack" class="mobile-link block py-1 hover:text-white">Stack</a></li>
+                <li><a href="#contacto" class="mobile-link block py-1 hover:text-white">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="pt-28 md:pt-36 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+
+        <!-- Sección Hero -->
+        <section id="inicio" class="min-h-[75vh] flex flex-col justify-center items-center text-center relative">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-white/10 text-xs sm:text-sm font-mono text-slate-300 mb-6 reveal active">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                Jhovan Studio · Desarrollo Web &amp; Diseño de Interfaz
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight max-w-4xl mb-6 reveal active">
+                Creamos <br class="hidden sm:block">
+                <span id="typewriter" class="gradient-text typing-cursor">experiencias web modernas</span>
+            </h1>
+
+            <p class="text-slate-400 text-base sm:text-xl max-w-2xl mb-10 leading-relaxed reveal active">
+                En <strong class="text-white font-semibold">Jhovan Studio</strong> transformamos ideas y fundamentos de desarrollo web en interfaces limpias, interactivas y adaptables a cualquier pantalla.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto reveal active">
+                <a href="#proyectos" class="gradient-btn w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+                    Ver proyectos
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </a>
+                <a href="#contacto" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card hover:bg-white/10 font-semibold text-sm sm:text-base text-white flex items-center justify-center gap-2 transition-all">
+                    Enviar mensaje
+                </a>
+            </div>
+
+            <!-- Métricas Clave -->
+            <div class="grid grid-cols-3 gap-4 sm:gap-12 mt-16 pt-8 border-t border-white/10 w-full max-w-2xl reveal active">
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold gradient-text">100%</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Responsive</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold gradient-text">UI/UX</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Glassmorphism</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold gradient-text">GitHub</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Proyecto_html</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Bento Grid -->
+        <section id="bento" class="py-20 reveal">
+            <div class="mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest gradient-text font-semibold">// Sobre Jhovan Studio</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Estructura sólida con estética actual</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                <!-- Tarjeta Principal -->
+                <div class="glass-card rounded-3xl p-7 md:col-span-2 lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" style="color: var(--accent-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Del código base a una interfaz de alto impacto</h3>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Este sitio forma parte de <span class="text-slate-200 font-medium">Proyecto_html</span> y reúne buenas prácticas de estructura semántica, jerarquía tipográfica, diseño adaptativo y micro-interacciones fluidas sin depender de backends complejos.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+                        <span>jhovanna2526.github.io/Proyecto_html/</span>
+                        <span class="text-emerald-400">● Listo para publicar</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Hora / Disponibilidad -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full opacity-20 blur-2xl" style="background: var(--accent-primary);"></div>
+                    <div>
+                        <span class="text-xs font-mono px-3 py-1 rounded-full bg-white/5 text-slate-300">Acceso Web</span>
+                        <h3 class="text-xl font-bold text-white mt-4">Disponible al instante</h3>
+                        <p class="text-slate-400 text-sm mt-2">Diseñado para cargarse rápido en computadora, tablet y teléfono.</p>
+                    </div>
+                    <div class="mt-6 font-mono text-sm flex items-center gap-2 text-slate-200">
+                        <svg class="w-4 h-4" style="color: var(--accent-secondary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span id="liveClock">--:--:--</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Temas Dinámicos -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" style="color: var(--accent-tertiary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Doble Estilo Visual</h3>
+                        <p class="text-slate-400 text-sm">Cambia entre Ciberpunk Neón y Tech Gold Elegante desde la barra superior.</p>
+                    </div>
+                    <div class="mt-6">
+                        <div class="flex justify-between text-xs font-mono mb-1">
+                            <span class="text-slate-400">Fluidez visual</span>
+                            <span class="text-white font-bold">60 FPS</span>
+                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2 overflow-hidden">
+                            <div class="h-full rounded-full w-full" style="background: linear-gradient(90deg, var(--accent-primary), var(--accent-tertiary));"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Proyectos con Tarjetas 3D Tilt -->
+        <section id="proyectos" class="py-20 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest gradient-text font-semibold">// Portafolio Interactivos</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2">Proyectos Destacados</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">Mueve el cursor sobre cada tarjeta para ver el efecto 3D o haz clic en "Ver detalles" para abrir su ficha.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Proyecto 1 -->
+                <article class="tilt-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 relative overflow-hidden bg-slate-900 flex items-center justify-center p-6 border-b border-white/5">
+                            <div class="absolute inset-0 opacity-30 group-hover:scale-110 transition-transform duration-500" style="background: radial-gradient(circle at center, var(--accent-primary), transparent 70%);"></div>
+                            <div class="tilt-content glass-card px-5 py-3 rounded-2xl border border-white/20 text-center">
+                                <span class="font-mono text-xs text-slate-300 block mb-1">&lt;Proyecto_html /&gt;</span>
+                                <span class="font-bold text-white text-lg">Portal Jhovan Studio</span>
+                            </div>
+                        </div>
+                        <div class="p-6 tilt-content">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">HTML5</span>
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">Tailwind CSS</span>
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">JavaScript</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Rediseño Proyecto_html</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Landing page moderna con modo oscuro, tarjetas glassmorphism, selector de tema en tiempo real y diseño adaptativo.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between tilt-content">
+                        <button type="button" onclick="openProjectModal('Rediseño Proyecto_html', 'Versión renovada de la página principal de Jhovan Studio con distribución Bento Grid, efecto 3D tilt, modal informativo y validación de formulario en JavaScript.', ['HTML5 Semántico', 'Glassmorphism UI', 'Bento Grid', 'GitHub Pages'])" class="text-sm font-semibold gradient-text flex items-center gap-1.5 cursor-pointer hover:opacity-80">
+                            Ver detalles
+                            <svg class="w-4 h-4" style="color: var(--accent-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                        <a href="https://github.com/jhovanna2526/Proyecto_html" target="_blank" rel="noopener noreferrer" aria-label="Repositorio Proyecto_html en GitHub" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Proyecto 2 -->
+                <article class="tilt-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 relative overflow-hidden bg-slate-900 flex items-center justify-center p-6 border-b border-white/5">
+                            <div class="absolute inset-0 opacity-30 group-hover:scale-110 transition-transform duration-500" style="background: radial-gradient(circle at center, var(--accent-tertiary), transparent 70%);"></div>
+                            <div class="tilt-content w-full max-w-[200px] space-y-2">
+                                <div class="h-3 w-2/3 rounded-full bg-white/20"></div>
+                                <div class="grid grid-cols-3 gap-2 pt-1">
+                                    <div class="h-14 rounded-xl bg-white/10 border border-white/15"></div>
+                                    <div class="h-14 rounded-xl bg-white/20 border border-white/20"></div>
+                                    <div class="h-14 rounded-xl bg-white/10 border border-white/15"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 tilt-content">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">CSS Grid</span>
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">UI Kits</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Sistema de Componentes</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Colección de tarjetas, modales, badges y controles interactivos con contraste cuidado y transiciones suaves.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between tilt-content">
+                        <button type="button" onclick="openProjectModal('Sistema de Componentes', 'Librería visual modular pensada para mantener coherencia cromática y tipográfica en páginas web académicas y creativas.', ['Componentes Reutilizables', 'Variables CSS', 'Contraste Legible', 'Diseño Fluido'])" class="text-sm font-semibold gradient-text flex items-center gap-1.5 cursor-pointer hover:opacity-80">
+                            Ver detalles
+                            <svg class="w-4 h-4" style="color: var(--accent-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                        <a href="https://github.com/jhovanna2526" target="_blank" rel="noopener noreferrer" aria-label="Perfil en GitHub" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Proyecto 3 -->
+                <article class="tilt-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 relative overflow-hidden bg-slate-900 flex items-center justify-center p-6 border-b border-white/5">
+                            <div class="absolute inset-0 opacity-30 group-hover:scale-110 transition-transform duration-500" style="background: radial-gradient(circle at center, var(--accent-secondary), transparent 70%);"></div>
+                            <div class="tilt-content flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl glass-card border border-white/20 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-bold text-white text-sm">Landing Interactiva</div>
+                                    <div class="text-xs font-mono text-emerald-400">Multi-dispositivo</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 tilt-content">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">Responsive</span>
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">UX</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Experiencia Landing Page</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Estructura pensada para guiar la mirada del visitante desde la propuesta principal hasta la acción de contacto.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between tilt-content">
+                        <button type="button" onclick="openProjectModal('Experiencia Landing Page', 'Diseño de aterrizaje con navegación anclada, menú adaptable en móviles, revelado progresivo por scroll y notificaciones visuales.', ['Navegación Fluida', 'Menú Móvil', 'Scroll Reveal', 'Feedback Instantáneo'])" class="text-sm font-semibold gradient-text flex items-center gap-1.5 cursor-pointer hover:opacity-80">
+                            Ver detalles
+                            <svg class="w-4 h-4" style="color: var(--accent-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                        <a href="https://github.com/jhovanna2526" target="_blank" rel="noopener noreferrer" aria-label="Perfil en GitHub" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección Stack Tecnológico -->
+        <section id="stack" class="py-20 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-mono text-xs uppercase tracking-widest gradient-text font-semibold">// Tecnologías Empleadas</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">Stack Web</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">Herramientas principales utilizadas para dar forma y dinamismo a esta interfaz.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+                <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 transition-transform">
+                    <svg class="w-10 h-10 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+                    </svg>
+                    <span class="font-mono text-xs font-semibold text-slate-200">HTML5</span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 transition-transform">
+                    <svg class="w-10 h-10 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/>
+                    </svg>
+                    <span class="font-mono text-xs font-semibold text-slate-200">CSS3</span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 transition-transform">
+                    <svg class="w-10 h-10 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/>
+                    </svg>
+                    <span class="font-mono text-xs font-semibold text-slate-200">JavaScript</span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 transition-transform">
+                    <svg class="w-10 h-10 text-cyan-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/>
+                    </svg>
+                    <span class="font-mono text-xs font-semibold text-slate-200">Tailwind</span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 transition-transform">
+                    <svg class="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="font-mono text-xs font-semibold text-slate-200">GitHub Pages</span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 transition-transform">
+                    <svg class="w-10 h-10 text-pink-500" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/>
+                    </svg>
+                    <span class="font-mono text-xs font-semibold text-slate-200">Diseño UI</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contacto" class="py-20 reveal">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: var(--accent-primary);"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest gradient-text font-semibold">// Contacto Directo</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">¿Conversamos sobre el proyecto?</h2>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+                            Deja un mensaje con tus comentarios, observaciones o propuestas para Jhovan Studio.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" style="color: var(--accent-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 font-mono">Correo de Jhovan Studio</div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-sm font-medium text-white">contacto@jhovanstudio.dev</span>
+                                        <button type="button" onclick="copyEmail()" class="text-xs px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-slate-200 transition-colors cursor-pointer">Copiar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" style="color: var(--accent-tertiary);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 font-mono">URL del Proyecto</div>
+                                    <a href="https://jhovanna2526.github.io/Proyecto_html/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-white hover:underline break-all">jhovanna2526.github.io/Proyecto_html/</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Interactivo -->
+                    <form id="contactForm" novalidate class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-xs font-mono text-slate-300 mb-1.5">Nombre *</label>
+                            <input type="text" id="name" name="name" placeholder="Tu nombre o institución" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors">
+                            <p id="nameError" class="hidden text-xs text-rose-400 mt-1 font-mono">Escribe tu nombre (mínimo 2 caracteres).</p>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-xs font-mono text-slate-300 mb-1.5">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" placeholder="nombre@correo.com" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors">
+                            <p id="emailError" class="hidden text-xs text-rose-400 mt-1 font-mono">Ingresa un correo electrónico válido.</p>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-mono text-slate-300 mb-1.5">Mensaje *</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Escribe tu mensaje aquí..." class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors resize-none"></textarea>
+                            <p id="messageError" class="hidden text-xs text-rose-400 mt-1 font-mono">El mensaje debe tener al menos 10 caracteres.</p>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="gradient-btn w-full py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Enviar mensaje</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-8 px-4 text-center text-slate-400 text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© <span id="year"></span> <strong class="text-white">Jhovan Studio</strong> · Proyecto_html</p>
+            <a href="#inicio" class="font-mono text-xs hover:text-white transition-colors">Volver arriba ↑</a>
+        </div>
+    </footer>
+
+    <!-- Modal de Detalles de Proyecto -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card max-w-lg w-full rounded-3xl p-7 border border-white/15 relative">
+            <button type="button" onclick="closeProjectModal()" aria-label="Cerrar ventana" class="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <span class="font-mono text-xs gradient-text font-semibold">// Detalle del Proyecto</span>
+            <h3 id="modalTitle" class="text-2xl font-bold text-white mt-1 mb-3">Proyecto</h3>
+            <p id="modalDesc" class="text-slate-300 text-sm leading-relaxed mb-5">Descripción</p>
+            <div class="mb-6">
+                <div class="text-xs font-mono text-slate-400 mb-2">Puntos destacados:</div>
+                <div id="modalTags" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-medium text-white cursor-pointer">Cerrar</button>
+                <a href="https://jhovanna2526.github.io/Proyecto_html/" target="_blank" rel="noopener noreferrer" class="gradient-btn px-5 py-2.5 rounded-xl text-sm font-bold">Abrir sitio</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-card rounded-2xl px-5 py-4 border border-emerald-400/40 shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <div>
+                <div id="toastTitle" class="text-sm font-bold text-white">Notificación</div>
+                <div id="toastMsg" class="text-xs text-slate-300">Listo.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Año actual y reloj en tiempo real
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('liveClock').textContent = now.toLocaleTimeString('es-ES', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Selector de tema: Ciberpunk Neón <-> Tech Gold Elegante
+        const themeToggle = document.getElementById('themeToggle');
+        const themeLabel = document.getElementById('themeLabel');
+        let isGoldTheme = false;
+
+        themeToggle.addEventListener('click', () => {
+            isGoldTheme = !isGoldTheme;
+            if (isGoldTheme) {
+                document.documentElement.setAttribute('data-theme', 'gold');
+                themeLabel.textContent = 'Tech Gold';
+                showToast('Tema actualizado', 'Estilo Tech Gold Elegante activado.');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeLabel.textContent = 'Ciberpunk Neón';
+                showToast('Tema actualizado', 'Estilo Ciberpunk Neón activado.');
+            }
+        });
+
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Efecto typewriter en el título principal
+        const phrases = [
+            'experiencias web modernas',
+            'interfaces limpias y rápidas',
+            'diseño adaptable a todo dispositivo',
+            'código con identidad visual'
+        ];
+        let phraseIdx = 0;
+        let charIdx = phrases[0].length;
+        let deleting = true;
+        const typewriterEl = document.getElementById('typewriter');
+
+        function runTypewriter() {
+            const current = phrases[phraseIdx];
+            if (deleting) {
+                charIdx--;
+                typewriterEl.textContent = current.slice(0, charIdx);
+            } else {
+                charIdx++;
+                typewriterEl.textContent = current.slice(0, charIdx);
+            }
+
+            let delay = deleting ? 45 : 95;
+            if (!deleting && charIdx === current.length) {
+                delay = 2000;
+                deleting = true;
+            } else if (deleting && charIdx === 0) {
+                deleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                delay = 350;
+            }
+            setTimeout(runTypewriter, delay);
+        }
+        setTimeout(runTypewriter, 2200);
+
+        // Revelado al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Efecto 3D tilt en tarjetas de proyectos
+        if (window.matchMedia('(pointer: fine)').matches) {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -6;
+                    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 6;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+        }
+
+        // Modal de detalles de proyecto
+        const projectModal = document.getElementById('projectModal');
+        function openProjectModal(title, desc, tags) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = desc;
+            const tagsWrap = document.getElementById('modalTags');
+            tagsWrap.innerHTML = '';
+            tags.forEach(tag => {
+                const badge = document.createElement('span');
+                badge.className = 'text-xs font-mono px-3 py-1 rounded-full bg-white/10 text-slate-200 border border-white/10';
+                badge.textContent = tag;
+                tagsWrap.appendChild(badge);
+            });
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+        }
+
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+        });
+
+        // Notificación toast y copiar correo
+        let toastTimer;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMsg').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3400);
+        }
+
+        function copyEmail() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'contacto@jhovanstudio.dev';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Correo copiado', 'contacto@jhovanstudio.dev copiado al portapapeles.');
+        }
+
+        // Validación y envío del formulario de contacto
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const messageError = document.getElementById('messageError');
+
+            let valid = true;
+
+            if (nameInput.value.trim().length < 2) {
+                nameError.classList.remove('hidden');
+                nameInput.classList.add('border-rose-500');
+                valid = false;
+            } else {
+                nameError.classList.add('hidden');
+                nameInput.classList.remove('border-rose-500');
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(emailInput.value.trim())) {
+                emailError.classList.remove('hidden');
+                emailInput.classList.add('border-rose-500');
+                valid = false;
+            } else {
+                emailError.classList.add('hidden');
+                emailInput.classList.remove('border-rose-500');
+            }
+
+            if (messageInput.value.trim().length < 10) {
+                messageError.classList.remove('hidden');
+                messageInput.classList.add('border-rose-500');
+                valid = false;
+            } else {
+                messageError.classList.add('hidden');
+                messageInput.classList.remove('border-rose-500');
+            }
+
+            if (valid) {
+                const btn = document.getElementById('submitBtn');
+                const originalHtml = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<span>Enviando...</span>';
+
+                setTimeout(() => {
+                    contactForm.reset();
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                    showToast('Mensaje enviado', 'Tu mensaje se registró correctamente en la vista previa.');
+                }, 700);
+            }
+        });
+    </script>
+</body>
+</html>
